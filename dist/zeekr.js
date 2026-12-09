@@ -1986,6 +1986,41 @@ async function zeekrMain(RT) {
     return;
   }
 
+  // ===== 每日随机时间点闸门（仅在任务上下文、且手机本地时间处于 10:00~10:59 时生效）=====
+  // 只在“10 点这一小时内”按日期哈希选一个目标分钟，到点后第一个 cron 触发才真正执行；
+  // 其余触发直接跳过；当天执行过就把日期写进本地存储，保证每天只跑 1 次。
+  // 在 10 点窗口之外（例如你手动测试）一律放行，方便调试。
+  function zeekrTodayStr() {
+    var d = new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+  function zeekrScheduleGate() {
+    try {
+      if (typeof $persistentStore === "undefined" || !$persistentStore || typeof $persistentStore.read !== "function") return true;
+      var d = new Date();
+      var h = d.getHours();
+      if (h < 10 || h >= 11) return true; // 窗口外放行
+      var today = zeekrTodayStr();
+      if ($persistentStore.read("zeekr_sched_done_date") === today) return false;
+      var s = today + "|zeekr|randsign";
+      var hsh = 0;
+      for (var i = 0; i < s.length; i++) { hsh = (hsh * 31 + s.charCodeAt(i)) >>> 0; }
+      var targetMin = 10 * 60 + (hsh % 12) * 5; // 10:00,10:05,...,10:55
+      var nowMin = h * 60 + d.getMinutes();
+      return nowMin >= targetMin;
+    } catch (e) { return true; }
+  }
+  function zeekrScheduleGateMark() {
+    try {
+      if (typeof $persistentStore === "undefined" || !$persistentStore || typeof $persistentStore.write !== "function") return;
+      var d = new Date();
+      var h = d.getHours();
+      if (h < 10 || h >= 11) return; // 窗口外不记录，便于反复手动测试
+      $persistentStore.write(zeekrTodayStr(), "zeekr_sched_done_date");
+    } catch (e) {}
+  }
+
   var tokenSource = zeekrSelectStoredConfig(env, storeRead());
   if (tokenSource === "missing") log("[极氪签到] ⚠️ 缺少 Token：请显式配置 TOKEN/ZEEKR_TOKEN，或打开极氪 App 抓取");
 
@@ -2000,6 +2035,13 @@ async function zeekrMain(RT) {
     log: log,
     finish: finish,
   };
+
+  if (!zeekrScheduleGate()) {
+    log("[极氪签到] 未到今日随机时间点或今日已完成，本次跳过");
+    RT.finish();
+    return;
+  }
+  zeekrScheduleGateMark();
 
   zeekrMain(RT)
     .then(function (r) {
