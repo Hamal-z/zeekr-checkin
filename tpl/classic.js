@@ -30,6 +30,7 @@
 
 /* ── 也可以直接把参数写在这里（本地脚本用法；远程脚本千万别写 Token！） ── */
 var ZEEKR_DEFAULT_CONFIG = {
+  ZEEKR_STEPS: "3000-10000", // 3000~10000 随机步数（降低伪造痕迹）
   // ZEEKR_TOKEN: "Bearer eyJhbGciOi...",
   // ZEEKR_MODE: "all",
   // ZEEKR_TAG: "凌晨场",
