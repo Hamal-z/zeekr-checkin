@@ -1,25 +1,19 @@
-#!name=极氪签到（Shadowrocket 实验版）
-#!desc=极氪 App 每日自动签到/任务/领取；Token 自动抓取，无需手填。仅个人自用。Shadowrocket 为实验性支持，若某步失败请反馈日志。
+#!name=极氪签到（Shadowrocket 版）
+#!desc=极氪 App 每日自动签到/任务/领取；Token 自动抓取；每天在 10:00-11:00 之间随机一个时间点执行。
 #!author=Hamal-z
 #!homepage=https://github.com/Hamal-z/zeekr-checkin
 
-# ───────────────────────────────────────────────────────────────
-# 用法：Shadowrocket → 配置 → 模块 → 右上角 + → 粘贴本文件 URL → 下载
-# 然后：配置文件 ⓘ → HTTPS 解密 → 生成并安装证书 → 系统设置里信任证书
-# 首次：打开极氪 App 点一下（任意页面下拉刷新），会弹通知表示抓到了 Token
-# 定时：默认 10:07 主流程 + 10:20 再跑一轮（补领延迟入账的碎片/能量球）
-# 脚本已固定到某个 commit，不会自动跟随上游更新（供应链安全）。
-# ───────────────────────────────────────────────────────────────
+# 用法：配置 → 模块 → + → 粘贴本文件 URL → 下载；开启 HTTPS 解密并信任证书；打开极氪 App 一次自动抓 Token。
+# 每天 10 点这一小时内，脚本会按“日期+种子”随机选一个 5 分钟粒度的时间点执行一次；其余触发秒退。
+# 脚本固定到某个 commit，不随上游自动更新。
 
 [Rule]
-# 让极氪域名走直连，别跟着翻墙节点走（模块规则优先级高于配置）
 DOMAIN-SUFFIX,zeekrlife.com,DIRECT
 
 [Script]
-极氪抓Token = type=http-request,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/05f10e77f0a942ff8926eb1d652f431fa85004aa/dist/zeekr.js,timeout=30
-极氪抓Token兜底 = type=http-response,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/05f10e77f0a942ff8926eb1d652f431fa85004aa/dist/zeekr.js,timeout=30
-极氪签到主任务 = type=cron,cronexp="7 10 * * *",script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/05f10e77f0a942ff8926eb1d652f431fa85004aa/dist/zeekr.js,timeout=120
-极氪签到补领 = type=cron,cronexp="20 10 * * *",script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/05f10e77f0a942ff8926eb1d652f431fa85004aa/dist/zeekr.js,timeout=120
+极氪抓Token = type=http-request,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/06f139793463399caa3dac7e1e661c39bf9f6208/dist/zeekr.js,timeout=30
+极氪抓Token兜底 = type=http-response,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/06f139793463399caa3dac7e1e661c39bf9f6208/dist/zeekr.js,timeout=30
+极氪签到 = type=cron,cronexp="*/5 10 * * *",script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/06f139793463399caa3dac7e1e661c39bf9f6208/dist/zeekr.js,timeout=120
 
 [MITM]
 hostname = %APPEND% api-gw-toc.zeekrlife.com
