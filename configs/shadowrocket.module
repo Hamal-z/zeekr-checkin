@@ -11,6 +11,10 @@
 # 脚本已固定到某个 commit，不会自动跟随上游更新（供应链安全）。
 # ───────────────────────────────────────────────────────────────
 
+[Rule]
+# 让极氪域名走直连，别跟着翻墙节点走（模块规则优先级高于配置）
+DOMAIN-SUFFIX,zeekrlife.com,DIRECT
+
 [Script]
 极氪抓Token = type=http-request,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/07449fd2a6b764166ebf8148d9843fc8221f539a/dist/zeekr.js,timeout=30
 极氪抓Token兜底 = type=http-response,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/07449fd2a6b764166ebf8148d9843fc8221f539a/dist/zeekr.js,timeout=30
