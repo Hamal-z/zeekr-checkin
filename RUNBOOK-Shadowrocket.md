@@ -70,6 +70,11 @@
 - 模块要重新加（用上面的固定地址）；
 - 配置要重新导入（用 Johnshall 地址）。
 
+
+### 5）Spotify 开 VPN 后听不了
+原因：分流配置把 `spotify.com` 判为「代理」，开 VPN 时接口走境外节点，播放失败。
+处理：加「Spotify 直连」模块（`configs/spotify.module`），把 Spotify 全域名改为 DIRECT；开启后续航正常、且不耗节点流量。
+
 ---
 
 ## 五、关键地址汇总

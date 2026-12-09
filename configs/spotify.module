@@ -1,0 +1,17 @@
+#!name=Spotify 直连
+#!desc=让 Spotify 全程直连：避免开 VPN 时 spotify.com 走节点导致无法播放/耗流量
+#!author=Hamal-z
+
+# 用法：配置 → 模块 → + → 粘贴本文件 URL → 下载并启用。
+# 作用：覆盖配置文件里对 Spotify 的“代理/拦截”，改成全程直连。
+# 说明：模块规则优先级高于配置文件；即使分流配置更新也不受影响。
+
+[Rule]
+# 兜底：任何含 spotify 的主机名都直连（含 api、图片、音频、akamai 边缘等）
+DOMAIN-KEYWORD,spotify,DIRECT
+# Spotify 音频/图片 CDN（不在主域名下，单独点名）
+DOMAIN-SUFFIX,scdn.co,DIRECT
+DOMAIN-SUFFIX,spotifycdn.com,DIRECT
+DOMAIN-SUFFIX,pscdn.co,DIRECT
+DOMAIN-SUFFIX,spotify.link,DIRECT
+DOMAIN-SUFFIX,spotifycharts.com,DIRECT
