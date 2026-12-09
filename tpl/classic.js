@@ -188,15 +188,15 @@ var ZEEKR_DEFAULT_CONFIG = {
               ? Math.max(1, Math.round(o.timeoutMs))
               : Math.max(1, Math.round(o.timeoutMs / 1000));
         }
-        var fn =
-          String(o.method || "GET").toUpperCase() === "GET"
-            ? $httpClient.get
-            : $httpClient.post;
-        if (typeof fn !== "function") {
+        var isGet = String(o.method || "GET").toUpperCase() === "GET";
+        var fnName = isGet ? "get" : "post";
+        if (typeof $httpClient[fnName] !== "function") {
           reject(new Error("当前客户端不支持该请求方法"));
           return;
         }
-        fn(req, function (err, resp, data) {
+        // 必须用 $httpClient.xxx(...) 成员调用，保留 ObjC 桥接的 self 绑定；
+        // 把方法取出来单独调用会在 Shadowrocket 报 "self type check failed for Objective-C instance method"
+        $httpClient[fnName](req, function (err, resp, data) {
           if (err) {
             reject(new Error("请求失败: " + err));
             return;
