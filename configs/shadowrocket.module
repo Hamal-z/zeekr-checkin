@@ -9,8 +9,6 @@
 
 [Rule]
 DOMAIN-SUFFIX,zeekrlife.com,DIRECT
-# 让所有中国大陆 IP 直连（白名单规则下，未收录的国内 App 默认会被代理；这条兜底保证国内不走节点）
-GEOIP,CN,DIRECT
 
 [Script]
 极氪抓Token = type=http-request,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/d7b993339f3c8a0bc0b86db4dc65e4e4e3e17a17/dist/zeekr.js,timeout=30
