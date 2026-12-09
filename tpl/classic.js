@@ -450,7 +450,8 @@ var ZEEKR_DEFAULT_CONFIG = {
       var s = today + "|zeekr|randsign";
       var hsh = 0;
       for (var i = 0; i < s.length; i++) { hsh = (hsh * 31 + s.charCodeAt(i)) >>> 0; }
-      var targetMin = 10 * 60 + (hsh % 12) * 5; // 10:00,10:05,...,10:55
+      var SLOTS = [7, 19, 33, 44, 56]; // 10:07 / 10:19 / 10:33 / 10:44 / 10:56（均非整 5 分）
+      var targetMin = 10 * 60 + SLOTS[hsh % SLOTS.length];
       var nowMin = h * 60 + d.getMinutes();
       return nowMin >= targetMin;
     } catch (e) { return true; }
