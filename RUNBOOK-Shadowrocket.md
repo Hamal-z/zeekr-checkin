@@ -9,7 +9,7 @@
 
 - **运行端**：iPhone + Shadowrocket（模块里跑 JS 脚本），不走 GitHub、不用服务器。
 - **定时**：每天 10 点这一小时里，5 个非整点候选（10:07 / 10:19 / 10:33 / 10:44 / 10:56）按「日期 + 种子」哈希选 1 个执行，其余触发秒退 —— **每天只签到 1 次**。
-- **步数**：随机上报 3000~10000 步。
+- **步数**：随机上报 8000~20000 步。
 - **Token**：抓取一次后存手机本地，脚本自动使用；**HTTPS 解密已关**（省电，不影响签到）。
 
 ---
@@ -24,9 +24,9 @@
 | 规则模块 | GMOogway `direct_list` / `proxy_list` → **已停用**（用 Johnshall 配置自带规则即可） |
 | 签到模块 | `Hamal-z/zeekr-checkin` 的 `configs/shadowrocket.module` |
 | 模块固定地址 | `https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/c281213ca7ab86079c7b7d1cacb8180f57f2b662/configs/shadowrocket.module` |
-| 脚本固定版本 | `https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/d7b993339f3c8a0bc0b86db4dc65e4e4e3e17a17/dist/zeekr.js` |
+| 脚本固定版本 | `https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/7a31b93ec4794cd2393a0886e25ef8d51d2545c1/dist/zeekr.js` |
 | 定时规则 | `cronexp="7,19,33,44,56 10 * * *"` |
-| 步数 | 3000~10000 随机 |
+| 步数 | 8000~20000 随机 |
 | Token 存储 | Shadowrocket 本地持久化存储，键名 `zeekr_val`，有效期至 **2027/3/12** |
 | HTTPS 解密(MITM) | **已关**（省电；签到不依赖它） |
 
@@ -80,7 +80,7 @@
 ## 五、关键地址汇总
 
 - 签到模块（固定版）：`https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/c281213ca7ab86079c7b7d1cacb8180f57f2b662/configs/shadowrocket.module`
-- 签到脚本（固定版）：`https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/d7b993339f3c8a0bc0b86db4dc65e4e4e3e17a17/dist/zeekr.js`
+- 签到脚本（固定版）：`https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/7a31b93ec4794cd2393a0886e25ef8d51d2545c1/dist/zeekr.js`
 - 分流配置：`https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/sr_top500_banlist_ad.conf`
 - 脚本上游：`https://github.com/m20104600/zeekr-checkin`（你的 fork：`Hamal-z/zeekr-checkin`）
 
@@ -101,7 +101,7 @@
 
 1. 从 GitHub Actions（机房 IP）方案迁移到 **iPhone + Shadowrocket 手机本地**方案（真实 IP，风险更低）。
 2. 修复 Shadowrocket 桥接报错 `self type check failed`（`$httpClient` 改为成员调用）。
-3. 步数改为 **3000~10000 随机**（原来 15000~25000 偏高、痕迹重）。
+3. 步数改为 **8000~20000 随机**（原来 15000~25000 偏高、痕迹重）。
 4. 定时改为 **每天 10:00–10:56 五个非整点随机 1 个**（10:07/10:19/10:33/10:44/10:56）。
 5. 分流配置换成 Johnshall 维护的 `sr_top500_banlist_ad.conf`（黑名单+去广告）。
 6. 停用 GMOogway `direct_list` / `proxy_list` 模块（避免与黑名单配置重复、抵消省电）。
