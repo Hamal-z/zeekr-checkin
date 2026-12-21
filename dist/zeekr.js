@@ -30,8 +30,8 @@
 
 /* ── 也可以直接把参数写在这里（本地脚本用法；远程脚本千万别写 Token！） ── */
 var ZEEKR_DEFAULT_CONFIG = {
-  ZEEKR_STEPS: "19000-22000", // 实际由 zeekrStepPlanRange 每月随机10天计划覆盖（其余天3000-8000）
-  ZEEKR_WALKTHRESHOLD: "0", // 领取全部能量球（每日「登录领极值」要求当日主动领取 300g 减碳能量球）
+  ZEEKR_STEPS: "6000-10000", // 每天普通步数 → 约100~167g 减碳
+  ZEEKR_WALKTHRESHOLD: "300", // 能量球攒够 300g 就领 → 当日「登录领极值」+1Kr（月封顶10）
   ZEEKR_POLL: "1", // 轮询等待 1~3 分钟延迟到账的能量球
   ZEEKR_MAX: "480", // 领取阶段最多轮询 480 秒
   ZEEKR_SETTLE: "120", // 最后一次领取后至少观察 120 秒
@@ -1392,23 +1392,6 @@ async function zeekrClaimAll(ctx, cfg) {
 /* ---------------- 主流程 ---------------- */
 
 
-/* 每月随机挑 10 个“高步数日”：这 10 天报 19000~22000 步（超300g 减碳 → 1 极值），
-   其余天报 3000~8000 步（低调、自然，仅完成“步行3000步”）。
-   月份+日期做 SHA1 排序，每月固定且随机地选出 10 天 → 每月恰好吃满 10 个极值上限。 */
-function zeekrStepPlanRange(now) {
-  try {
-    var d = now || new Date();
-    var y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
-    var daysInMonth = new Date(y, m, 0).getDate();
-    var arr = [];
-    for (var i = 1; i <= daysInMonth; i++)
-      arr.push({ day: i, h: zeekrSha1Hex("zeekr-stepday:" + y + "-" + m + "-" + i) });
-    arr.sort(function (a, b) { return a.h < b.h ? -1 : a.h > b.h ? 1 : a.day - b.day; });
-    var hi = {};
-    for (var j = 0; j < Math.min(10, arr.length); j++) hi[arr[j].day] = 1;
-    return hi[day] ? "19000-22000" : "3000-8000";
-  } catch (e) { return null; }
-}
 
 async function zeekrMain(RT) {
   var cfg = zeekrLoadConfig(RT);
@@ -1536,8 +1519,7 @@ async function zeekrMain(RT) {
       send();
       return { ok: false, lines: lines };
     }
-    var stepsRawEff = String(cfg.stepsRaw || "").toLowerCase() === "off" ? cfg.stepsRaw : (zeekrStepPlanRange(new Date()) || cfg.stepsRaw);
-    var steps = zeekrResolveStepCounts(stepsRawEff, cfg.dailySteps ? zeekrDailyRng(ctx.accountId) : undefined);
+    var steps = zeekrResolveStepCounts(cfg.stepsRaw, cfg.dailySteps ? zeekrDailyRng(ctx.accountId) : undefined);
     var stepOff = steps === 0;
     var pushSteps = async function () {
       await zeekrSleep(zeekrRand(1200, 2200));
