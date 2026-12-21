@@ -1346,7 +1346,7 @@ async function zeekrClaimAll(ctx, cfg) {
 /* ---------------- 主流程 ---------------- */
 
 
-/* 每月随机挑 10 个“高步数日”：这 10 天报 18000~22000 步（≥300g 减碳 → 1 极值），
+/* 每月随机挑 10 个“高步数日”：这 10 天报 19000~22000 步（超300g 减碳 → 1 极值），
    其余天报 3000~8000 步（低调、自然，仅完成“步行3000步”）。
    月份+日期做 SHA1 排序，每月固定且随机地选出 10 天 → 每月恰好吃满 10 个极值上限。 */
 function zeekrStepPlanRange(now) {
@@ -1360,7 +1360,7 @@ function zeekrStepPlanRange(now) {
     arr.sort(function (a, b) { return a.h < b.h ? -1 : a.h > b.h ? 1 : a.day - b.day; });
     var hi = {};
     for (var j = 0; j < Math.min(10, arr.length); j++) hi[arr[j].day] = 1;
-    return hi[day] ? "18000-22000" : "3000-8000";
+    return hi[day] ? "19000-22000" : "3000-8000";
   } catch (e) { return null; }
 }
 
