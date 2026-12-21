@@ -466,6 +466,16 @@ var ZEEKR_DEFAULT_CONFIG = {
     } catch (e) {}
   }
 
+  // 命中“候选时间点”后再随机 0~59 秒，避免每次都是整分整秒
+  function zeekrScheduleDelaySec() {
+    try {
+      var d = new Date();
+      var h = d.getHours();
+      if (h < 10 || h >= 11) return 0; // 窗口外（手动测试）不延迟
+      return Math.floor(Math.random() * 60);
+    } catch (e) { return 0; }
+  }
+
   var tokenSource = zeekrSelectStoredConfig(env, storeRead());
   if (tokenSource === "missing") log("[极氪签到] ⚠️ 缺少 Token：请显式配置 TOKEN/ZEEKR_TOKEN，或打开极氪 App 抓取");
 
@@ -488,7 +498,11 @@ var ZEEKR_DEFAULT_CONFIG = {
   }
   zeekrScheduleGateMark();
 
-  zeekrMain(RT)
+  // 命中候选时间点后，再随机延迟 0~59 秒（避免每次都是整分整秒）
+  var zeekrDelaySec = zeekrScheduleDelaySec();
+  if (zeekrDelaySec > 0) log("[极氪签到] 命中后随机延迟 " + zeekrDelaySec + " 秒执行");
+  zeekrSleep(zeekrDelaySec * 1000)
+    .then(function () { return zeekrMain(RT); })
     .then(function (r) {
       RT.finish();
       if (isNode && r && r.ok === false) process.exit(1);
