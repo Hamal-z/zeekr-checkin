@@ -31,6 +31,10 @@
 /* ── 也可以直接把参数写在这里（本地脚本用法；远程脚本千万别写 Token！） ── */
 var ZEEKR_DEFAULT_CONFIG = {
   ZEEKR_STEPS: "19000-22000", // 实际由 zeekrStepPlanRange 每月随机10天计划覆盖（其余天3000-8000）
+  ZEEKR_WALKTHRESHOLD: "0", // 领取全部能量球（每日「登录领极值」要求当日主动领取 300g 减碳能量球）
+  ZEEKR_POLL: "1", // 轮询等待 1~3 分钟延迟到账的能量球
+  ZEEKR_MAX: "480", // 领取阶段最多轮询 480 秒
+  ZEEKR_SETTLE: "120", // 最后一次领取后至少观察 120 秒
   // ZEEKR_TOKEN: "Bearer eyJhbGciOi...",
   // ZEEKR_MODE: "all",
   // ZEEKR_TAG: "凌晨场",
