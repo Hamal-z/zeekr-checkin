@@ -447,9 +447,8 @@ var ZEEKR_DEFAULT_CONFIG = {
       if (h < 10 || h >= 11) return true; // 窗口外放行
       var today = zeekrTodayStr();
       if ($persistentStore.read("zeekr_sched_done_date") === today) return false;
-      var s = today + "|zeekr|randsign";
-      var hsh = 0;
-      for (var i = 0; i < s.length; i++) { hsh = (hsh * 31 + s.charCodeAt(i)) >>> 0; }
+      var hx = zeekrSha1Hex(today + "|zeekr|randsign");
+      var hsh = parseInt(hx.slice(0, 8), 16) >>> 0;
       var SLOTS = [0,5,6,10,12,16,19,22,26,28,30,33,37,39,43,46,50,51,56,58]; // 20 个不规律候选分钟
       var targetMin = 10 * 60 + SLOTS[hsh % SLOTS.length];
       var nowMin = h * 60 + d.getMinutes();
