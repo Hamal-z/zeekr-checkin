@@ -24,7 +24,7 @@
 | 规则模块 | GMOogway `direct_list` / `proxy_list` → **已停用**（用 Johnshall 配置自带规则即可） |
 | 签到模块 | `Hamal-z/zeekr-checkin` 的 `configs/shadowrocket.module` |
 | 模块固定地址 | `https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/c281213ca7ab86079c7b7d1cacb8180f57f2b662/configs/shadowrocket.module` |
-| 脚本固定版本 | `https://raw.githubusercontent.com/Hamal-z/zeekr-checkin//dist/zeekr.js` |
+| 脚本固定版本 | `https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/db41fe62ad40d7ada66e5fd382857c00832eb4c5/dist/zeekr.js` |
 | 定时规则 | `cronexp="7,19,33,44,56 10 * * *"` |
 | 步数 | 每月随机 13 天 19000~22000；其余 3000~8000 |
 | Token 存储 | Shadowrocket 本地持久化存储，键名 `zeekr_val`，有效期至 **2027/3/12** |
@@ -80,7 +80,7 @@
 ## 五、关键地址汇总
 
 - 签到模块（固定版）：`https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/c281213ca7ab86079c7b7d1cacb8180f57f2b662/configs/shadowrocket.module`
-- 签到脚本（固定版）：`https://raw.githubusercontent.com/Hamal-z/zeekr-checkin//dist/zeekr.js`
+- 签到脚本（固定版）：`https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/db41fe62ad40d7ada66e5fd382857c00832eb4c5/dist/zeekr.js`
 - 分流配置：`https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/sr_top500_banlist_ad.conf`
 - 脚本上游：`https://github.com/m20104600/zeekr-checkin`（你的 fork：`Hamal-z/zeekr-checkin`）
 
