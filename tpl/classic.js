@@ -30,7 +30,7 @@
 
 /* ── 也可以直接把参数写在这里（本地脚本用法；远程脚本千万别写 Token！） ── */
 var ZEEKR_DEFAULT_CONFIG = {
-  ZEEKR_STEPS: "18000-22000", // 18000~22000 随机步数
+  ZEEKR_STEPS: "18000-22000", // 实际由 zeekrStepPlanRange 每月随机10天计划覆盖（其余天3000-8000）
   // ZEEKR_TOKEN: "Bearer eyJhbGciOi...",
   // ZEEKR_MODE: "all",
   // ZEEKR_TAG: "凌晨场",
