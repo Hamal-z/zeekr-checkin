@@ -11,9 +11,9 @@
 DOMAIN-SUFFIX,zeekrlife.com,DIRECT
 
 [Script]
-极氪抓Token = type=http-request,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/cf4e943536bd2a61d0c534ba536d466fc7bc4ecd/dist/zeekr.js,timeout=30
-极氪抓Token兜底 = type=http-response,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/cf4e943536bd2a61d0c534ba536d466fc7bc4ecd/dist/zeekr.js,timeout=30
-极氪签到 = type=cron,cronexp="0,5,6,10,12,16,19,22,26,28,30,33,37,39,43,46,50,51,56,58 10 * * *",script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/cf4e943536bd2a61d0c534ba536d466fc7bc4ecd/dist/zeekr.js,timeout=240
+极氪抓Token = type=http-request,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin//dist/zeekr.js,timeout=30
+极氪抓Token兜底 = type=http-response,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin//dist/zeekr.js,timeout=30
+极氪签到 = type=cron,cronexp="0,5,6,10,12,16,19,22,26,28,30,33,37,39,43,46,50,51,56,58 10 * * *",script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin//dist/zeekr.js,timeout=240
 
 [MITM]
 hostname = %APPEND% api-gw-toc.zeekrlife.com
