@@ -2006,8 +2006,7 @@ async function zeekrMain(RT) {
       var s = today + "|zeekr|randsign";
       var hsh = 0;
       for (var i = 0; i < s.length; i++) { hsh = (hsh * 31 + s.charCodeAt(i)) >>> 0; }
-      var SLOTS = [7, 19, 33, 44, 56]; // 10:07 / 10:19 / 10:33 / 10:44 / 10:56（均非整 5 分）
-      var targetMin = 10 * 60 + SLOTS[hsh % SLOTS.length];
+      var targetMin = 10 * 60 + (hsh % 60); // 10:00~10:59 里按日期哈希随机挑一个分钟
       var nowMin = h * 60 + d.getMinutes();
       return nowMin >= targetMin;
     } catch (e) { return true; }
