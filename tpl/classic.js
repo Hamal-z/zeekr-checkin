@@ -450,8 +450,8 @@ var ZEEKR_DEFAULT_CONFIG = {
       var s = today + "|zeekr|randsign";
       var hsh = 0;
       for (var i = 0; i < s.length; i++) { hsh = (hsh * 31 + s.charCodeAt(i)) >>> 0; }
-      var idx = hsh % 30;
-      var targetMin = 10 * 60 + Math.floor(idx / 2) * 4 + (idx % 2); // 候选 0,1,4,5,…,56,57：奇偶都有
+      var SLOTS = [0,5,6,10,12,16,19,22,26,28,30,33,37,39,43,46,50,51,56,58]; // 20 个不规律候选分钟
+      var targetMin = 10 * 60 + SLOTS[hsh % SLOTS.length];
       var nowMin = h * 60 + d.getMinutes();
       return nowMin >= targetMin;
     } catch (e) { return true; }
