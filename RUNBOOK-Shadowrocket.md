@@ -9,7 +9,7 @@
 
 - **运行端**：iPhone + Shadowrocket（模块里跑 JS 脚本），不走 GitHub、不用服务器。
 - **定时**：每天 10 点这一小时里**20 个不规律候选分钟**（0,5,6,10,12,16,19,22,26,28,30,33,37,39,43,46,50,51,56,58），按「日期 + 种子」哈希选 1 个，**命中后再随机延迟 0~59 秒**，其余触发秒退 —— **每天只签到 1 次**。
-- **步数**：每月按 SHA1 日期随机挑 **10 天“高步数日”**（报 19000~22000 → 约 317~367g 减碳 → 当日登录 Z-Green 并主动领取 300g 减碳能量球 → +1Kr，**月度封顶 10Kr** = 正好拿满）；其余天报 3000~8000（低调自然）。已设 `WALKTHRESHOLD=0`（领全部能量球）+ `POLL=1`（等 1~3 分钟延迟到账，timeout 600）。
+- **步数**：每天 `6000~10000` 步（普通步数，约 100~167g 减碳）；`WALKTHRESHOLD=300` → **能量球攒够 300g 就领** → 当日登录 Z-Green 并主动领取 300g 减碳能量球 → +1Kr（**月度封顶 10Kr**）。约每 2~3 天领一次，月约 10 次正好拿满。`POLL=1` 等 1~3 分钟延迟到账，timeout 600。
 - **Token**：抓取一次后存手机本地，脚本自动使用；**HTTPS 解密已关**（省电，不影响签到）。
 
 ---
@@ -26,7 +26,7 @@
 | 模块固定地址 | `https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/c281213ca7ab86079c7b7d1cacb8180f57f2b662/configs/shadowrocket.module` |
 | 脚本固定版本 | `https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/6b445a4588588c9eaeb2115ca49d187439539200/dist/zeekr.js` |
 | 定时规则 | `cronexp="7,19,33,44,56 10 * * *"` |
-| 步数 | 每月随机 10 天 19000~22000；其余 3000~8000 |
+| 步数 | 每天 6000~10000（WALKTHRESHOLD=300 攒够就领） |
 | Token 存储 | Shadowrocket 本地持久化存储，键名 `zeekr_val`，有效期至 **2027/3/12** |
 | HTTPS 解密(MITM) | **已关**（省电；签到不依赖它） |
 
@@ -101,7 +101,7 @@
 
 1. 从 GitHub Actions（机房 IP）方案迁移到 **iPhone + Shadowrocket 手机本地**方案（真实 IP，风险更低）。
 2. 修复 Shadowrocket 桥接报错 `self type check failed`（`$httpClient` 改为成员调用）。
-3. 步数：每月随机挑 10 天报 19000~22000（凑 300g → 1 极值，拿满月上限 10 个），其余天 3000~8000 低调。
+3. 步数：每天 6000~10000 步 + WALKTHRESHOLD=300（攒够 300g 就领 → 每日领极值 1Kr，月 10）。
 4. 定时改为 **每天 10:00–10:59 共 20 个不规律候选分钟，按日期哈希选 1 个 + 命中后随机 0~59 秒**。
 5. 分流配置换成 Johnshall 维护的 `sr_top500_banlist_ad.conf`（黑名单+去广告）。
 6. 停用 GMOogway `direct_list` / `proxy_list` 模块（避免与黑名单配置重复、抵消省电）。
