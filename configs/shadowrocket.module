@@ -4,16 +4,16 @@
 #!homepage=https://github.com/Hamal-z/zeekr-checkin
 
 # 用法：配置 → 模块 → + → 粘贴本文件 URL → 下载；开启 HTTPS 解密并信任证书；打开极氪 App 一次自动抓 Token。
-# 每 2 分钟一个候选（10:00、10:02 … 10:58，共 30 个），每天按日期哈希选 1 个，命中后再随机 0~59 秒，其余秒退，每天仅 1 次。
+# 30 个候选分钟（0,1,4,5 … 56,57，奇偶都有），每天按日期哈希选 1 个，命中后再随机 0~59 秒，其余秒退，每天仅 1 次。
 # 脚本固定到某个 commit，不随上游自动更新。
 
 [Rule]
 DOMAIN-SUFFIX,zeekrlife.com,DIRECT
 
 [Script]
-极氪抓Token = type=http-request,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/479b944e16d541b746e30a641386f89c3bbd2dba/dist/zeekr.js,timeout=30
-极氪抓Token兜底 = type=http-response,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/479b944e16d541b746e30a641386f89c3bbd2dba/dist/zeekr.js,timeout=30
-极氪签到 = type=cron,cronexp="*/2 10 * * *",script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/479b944e16d541b746e30a641386f89c3bbd2dba/dist/zeekr.js,timeout=240
+极氪抓Token = type=http-request,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/e928f1346d30b300c1895c5771ffca74861b6b9c/dist/zeekr.js,timeout=30
+极氪抓Token兜底 = type=http-response,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/e928f1346d30b300c1895c5771ffca74861b6b9c/dist/zeekr.js,timeout=30
+极氪签到 = type=cron,cronexp="0,1,4,5,8,9,12,13,16,17,20,21,24,25,28,29,32,33,36,37,40,41,44,45,48,49,52,53,56,57 10 * * *",script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/e928f1346d30b300c1895c5771ffca74861b6b9c/dist/zeekr.js,timeout=240
 
 [MITM]
 hostname = %APPEND% api-gw-toc.zeekrlife.com
