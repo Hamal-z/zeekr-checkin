@@ -30,7 +30,7 @@
 
 /* ── 也可以直接把参数写在这里（本地脚本用法；远程脚本千万别写 Token！） ── */
 var ZEEKR_DEFAULT_CONFIG = {
-  ZEEKR_STEPS: "7000-10000", // 每天普通步数 → 约100~167g 减碳
+  ZEEKR_STEPS: "19000-22000", // 由 zeekrStepPlanRange 每月随机10天计划覆盖（其余天3000-8000）
   ZEEKR_WALKTHRESHOLD: "300", // 能量球攒够 300g 就领 → 当日「登录领极值」+1Kr（月封顶10）
   ZEEKR_POLL: "0", // 不等：靠存量——能量球可保留，次日运行再领（WALKTHRESHOLD=300）
   ZEEKR_MAX: "480", // 领取阶段最多轮询 480 秒
