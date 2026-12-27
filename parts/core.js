@@ -1258,7 +1258,7 @@ async function zeekrClaimAll(ctx, cfg) {
       }
       emptyStreak++;
       var sinceClaim = Date.now() - (lastClaimAt || startedAt);
-      if (!cfg.poll || (emptyStreak >= silentRounds && sinceClaim >= minSettleMs)) {
+      if (!cfg.poll || (walkVal + integralVal + debrisCount + lotteryCount) === 0 || (emptyStreak >= silentRounds && sinceClaim >= minSettleMs)) {
         if (zeekrCountKeys(failedMap)) {
           var fparts = [];
           var flist = zeekrFailedList(failedMap);

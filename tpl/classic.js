@@ -32,7 +32,7 @@
 var ZEEKR_DEFAULT_CONFIG = {
   ZEEKR_STEPS: "19000-22000", // 由 zeekrStepPlanRange 每月随机10天计划覆盖（其余天3000-8000）
   ZEEKR_WALKTHRESHOLD: "300", // 能量球攒够 300g 就领 → 当日「登录领极值」+1Kr（月封顶10）
-  ZEEKR_POLL: "0", // 不等：靠存量——能量球可保留，次日运行再领（WALKTHRESHOLD=300）
+  ZEEKR_POLL: "1", // 有领取时再复查（等 300g 能量球领完，追加领「减碳达成 1Kr」极值）；没领到东西就立刻退出
   ZEEKR_MAX: "480", // 领取阶段最多轮询 480 秒
   ZEEKR_SETTLE: "120", // 最后一次领取后至少观察 120 秒
   // ZEEKR_TOKEN: "Bearer eyJhbGciOi...",
