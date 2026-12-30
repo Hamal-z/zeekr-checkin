@@ -5,7 +5,7 @@
 
 # 用法：配置 → 模块 → + → 粘贴本文件 URL → 下载；开启 HTTPS 解密并信任证书；打开极氪 App 一次自动抓 Token。
 # 20 个不规律候选分钟，每天按日期哈希选 1 个，命中后再随机 0~59 秒，其余秒退，每天仅 1 次。
-# 另有「兜底」cron：11:00–23:30 每半小时触发一次，仅当天还没完成时才补签（早忘开 VPN、晚开也能补）。
+# 另有「兜底」cron：11:00–23:30 每半小时一次 + 23:58 最后一次，仅当天还没完成时才补签（早忘开 VPN、晚开也能补）。
 # 脚本固定到某个 commit，不随上游自动更新。
 
 [Rule]
@@ -16,6 +16,7 @@ DOMAIN-SUFFIX,zeekrlife.com,DIRECT
 极氪抓Token兜底 = type=http-response,pattern=^https://api-gw-toc\.zeekrlife\.com/,script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/d2945214f6bd22d23f78baa1fd06d87784d03767/dist/zeekr.js,timeout=30
 极氪签到 = type=cron,cronexp="0,5,6,10,12,16,19,22,26,28,30,33,37,39,43,46,50,51,56,58 10 * * *",script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/d2945214f6bd22d23f78baa1fd06d87784d03767/dist/zeekr.js,timeout=600
 极氪签到·兜底 = type=cron,cronexp="0,30 11-23 * * *",script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/d2945214f6bd22d23f78baa1fd06d87784d03767/dist/zeekr.js,timeout=600
+极氪签到·深夜兜底 = type=cron,cronexp="58 23 * * *",script-path=https://raw.githubusercontent.com/Hamal-z/zeekr-checkin/d2945214f6bd22d23f78baa1fd06d87784d03767/dist/zeekr.js,timeout=600
 
 [MITM]
 hostname = %APPEND% api-gw-toc.zeekrlife.com
