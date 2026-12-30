@@ -2012,10 +2012,10 @@ async function zeekrMain(RT) {
     return;
   }
 
-  // ===== 每日随机时间点闸门（仅在任务上下文、且手机本地时间处于 10:00~10:59 时生效）=====
-  // 只在“10 点这一小时内”按日期哈希选一个目标分钟，到点后第一个 cron 触发才真正执行；
-  // 其余触发直接跳过；当天执行过就把日期写进本地存储，保证每天只跑 1 次。
-  // 在 10 点窗口之外（例如你手动测试）一律放行，方便调试。
+  // ===== 每日随机时间点闸门 =====
+  // 10:00~10:59：按日期哈希选一个目标分钟，到点后第一个 cron 触发才执行；
+  // 11:00 之后：若今天还没完成则放行（「兜底补签」——早上忘开 VPN，晚点开了也能补）；10 点前不执行。
+  // 当天执行过（zeekr_sched_done_date=今天）之后，全天其余触发直接跳过。
   function zeekrTodayStr() {
     var d = new Date();
     var m = d.getMonth() + 1, day = d.getDate();
@@ -2026,23 +2026,24 @@ async function zeekrMain(RT) {
       if (typeof $persistentStore === "undefined" || !$persistentStore || typeof $persistentStore.read !== "function") return true;
       var d = new Date();
       var h = d.getHours();
-      if (h < 10 || h >= 11) return true; // 窗口外放行
       var today = zeekrTodayStr();
       if ($persistentStore.read("zeekr_sched_done_date") === today) return false;
-      var hx = zeekrSha1Hex(today + "|zeekr|randsign");
-      var hsh = parseInt(hx.slice(0, 8), 16) >>> 0;
-      var SLOTS = [0,5,6,10,12,16,19,22,26,28,30,33,37,39,43,46,50,51,56,58]; // 20 个不规律候选分钟
-      var targetMin = 10 * 60 + SLOTS[hsh % SLOTS.length];
-      var nowMin = h * 60 + d.getMinutes();
-      return nowMin >= targetMin;
+      if (h < 10) return false; // 早于 10 点窗口：不执行，等正常窗口
+      if (h < 11) {
+        var hx = zeekrSha1Hex(today + "|zeekr|randsign");
+        var hsh = parseInt(hx.slice(0, 8), 16) >>> 0;
+        var SLOTS = [0,5,6,10,12,16,19,22,26,28,30,33,37,39,43,46,50,51,56,58]; // 20 个不规律候选分钟
+        var targetMin = 10 * 60 + SLOTS[hsh % SLOTS.length];
+        var nowMin = h * 60 + d.getMinutes();
+        return nowMin >= targetMin;
+      }
+      // h >= 11：兜底补签——今天还没完成就放行（早上忘开 VPN，晚点开了也能补）
+      return true;
     } catch (e) { return true; }
   }
   function zeekrScheduleGateMark() {
     try {
       if (typeof $persistentStore === "undefined" || !$persistentStore || typeof $persistentStore.write !== "function") return;
-      var d = new Date();
-      var h = d.getHours();
-      if (h < 10 || h >= 11) return; // 窗口外不记录，便于反复手动测试
       $persistentStore.write(zeekrTodayStr(), "zeekr_sched_done_date");
     } catch (e) {}
   }
